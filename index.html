@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mais que um texto de Sexta</title>
+
+<!-- FONTE POPPINS -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  color: #003366;
+  overflow-x: hidden;
+}
+
+/* FUNDO SUAVE */
+.background {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(180deg,#ffe6e6,#f7d1d1,#f2bcbc);
+  z-index: -3;
+}
+
+/* CORAÇÕES */
+.hearts {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -2;
+}
+.heart {
+  position: absolute;
+  color: rgba(255,90,90,0.45);
+  animation: fall linear infinite;
+}
+@keyframes fall {
+  from { transform: translateY(-10vh); opacity: 1; }
+  to { transform: translateY(110vh); opacity: 0; }
+}
+
+/* CABEÇALHO */
+header {
+  background: linear-gradient(90deg,#0059b3,#0073e6);
+  padding: 30px;
+  text-align: center;
+  color: white;
+}
+header h1 {
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* CONTAINER */
+.container {
+  max-width: 1150px;
+  margin: auto;
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+/* CARD */
+.card {
+  display: flex;
+  gap: 30px;
+  background: white;
+  border-radius: 18px;
+  padding: 25px;
+  box-shadow: 0 10px 22px rgba(0,0,0,0.25);
+  align-items: center;
+  transition: all 0.35s ease;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeUp 0.8s ease forwards;
+}
+
+@keyframes fadeUp {
+  to { opacity:1; transform:translateY(0); }
+}
+
+/* APAGA SOMENTE OS OUTROS */
+.container:hover .card:not(:hover) {
+  opacity: 0.4;
+}
+
+/* CARD ATIVO */
+.card:hover {
+  opacity: 1;
+  transform: scale(1.05);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+  z-index: 2;
+}
+
+.card img {
+  width: 320px;
+  border-radius: 14px;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.25);
+}
+
+.text {
+  flex: 1;
+  opacity: 0;
+  transform: translateX(-20px);
+  animation: textIn 0.7s ease forwards;
+  animation-delay: 0.5s;
+}
+
+@keyframes textIn {
+  to { opacity:1; transform:translateX(0); }
+}
+
+.text h2 {
+  margin-top: 0;
+  color: #0059b3;
+  font-weight: 600;
+}
+.text p {
+  line-height: 1.8;
+  font-weight: 400;
+}
+
+/* RODAPÉ */
+footer {
+  background: #0059b3;
+  color: white;
+  text-align: center;
+  padding: 15px;
+  font-weight: 400;
+}
+
+/* CONTROLE DE MÚSICA */
+.music-control {
+  position: fixed;
+  bottom: 15px;
+  right: 15px;
+  background: rgba(255,255,255,0.95);
+  padding: 12px 16px;
+  border-radius: 14px;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.3);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.music-control button {
+  border: none;
+  background: #0059b3;
+  color: white;
+  font-size: 16px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: 'Poppins', sans-serif;
+}
+.music-control input {
+  width: 90px;
+}
+
+@media (max-width:768px){
+  .card{flex-direction:column;text-align:center}
+  .container:hover .card:not(:hover){opacity:1}
+}
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+<div class="hearts" id="hearts"></div>
+
+<header>
+  <h1>Mais que um texto de Sexta</h1>
+</header>
+
+<main class="container">
+  <div class="card"><img src="foto1.jpg"><div class="text"><h2>uma das primeiras...</h2><p>Uma das primeras vezes que eu fu na sua casa, o nervosismo era meu maior amiigo ali, nao fiazia ideia do que fazer ou falar, meod de apanhar de seus pas nao gostartem de mim, mal sabia eu que a quela seria primera de mlhares de vezes que fui na sua casa.</p></div></div>
+
+  <div class="card"><img src="foto2.jpg"><div class="text"><h2>A primeira zuada...</h2><p>Nao sei que que voce tem tanto com o meu nariz, desse angulo ele fica maior ainda, parecendo um tubo de ventilação, só mas uma de trocentas fotos zuadas que voce ja tirou de mim ao longo desse 1 ano e 6 meses.</p></div></div>
+
+  <div class="card"><img src="foto3.jpg"><div class="text"><h2>Se bem que a gente combina...</h2><p>lembro que voce tinha me pedido e eu nao demore nem um pouco pra realizar esse seu desejo, uma foto que ficou linda, e uma das mais bonitas que temos juntos, e se parar pra ver a gente se parece muito....</p></div></div>
+
+  <div class="card"><img src="foto4.jpeg"><div class="text"><h2>Um Dia aleatorio</h2><p>nem sei como fui parar ai esse dia, só sei que eu fui, foi top,inclusive esses dias sem procedencia foram uns dos melhores momentos que nós tivemos kakaakak</p></div></div>
+
+  <div class="card"><img src="foto5.jpg"><div class="text"><h2>Um da polemico...</h2><p>era pra ser uma festa junnina normal, 2 amigos se encontrando com os familiares em  uma festa que acontece anualmente, maaaaas a gente conseguiu causar polemica kakakaak mas foi otimo esse dia, nunca vou me esquecer....</p></div></div>
+
+  <div class="card"><img src="foto6.jpg"><div class="text"><h2>Um show para a vida toda....</h2><p>CARA QUE SHOOOOOOOW, foi incrivel, fernandinho é top de mais, mas, melhor que isso foram nossos momentos e essa foto registra um desses momentos em que estamos juntos, essa nós vamos mostrar pros nossos filhos...</p></div></div>
+
+    <div class="card"><img src="foto11.jpg"><div class="text"><h2>Ainda no show</h2><p>minutos antes, muitas fotos beijinhos abraços olhadas pra tras pra ver onde sus pais tavam kakakaka, mas foi muito legal. inclusive voce tava liinda nesse dia...</p></div></div>
+ 
+  <div class="card"><img src="foto16.jpg"><div class="text"><h2>Minha bb</h2><p>essa aqui simplismente despensa comentarios, linda de mas, nmesse dia estava aiinda mais bela e gostosa, uma diva uma Deusaaaaaa.</p></div></div>
+  
+  <div class="card"><img src="foto8.jpg"><div class="text"><h2>Fas apresentações...</h2><p>O dia em que nós arrasamos, eu cantei muito e voce prncipalmente dançou muitoooooo, linda perfeita maravilhosa, e no final obviamente ficamos no ponto esperando o dorminhoco do seu pa vir te buscar pra voce ir pra casa e tiramos essa foto linda juntos que hoje é uma memoria que guardaremos pro futuro....</p></div></div>
+
+
+
+  <div class="card"><img src="foto17.jpg"><div class="text"><h2>As trends</h2><p>nós vimos uns videos e decidimos recrialos nesse dia, e por algum motivo essa seria nosso fundo de tela do zap, mas acabou que concordamos em n coloca-la por conta do meu nariz... kajkajaja.</p></div></div>
+ 
+
+<footer id="timerFooter">
+  <h3>⏳ Nosso tempo juntos</h3>
+  <p id="timer" class="animate"></p>
+</footer>
+
+<style>
+#timerFooter {
+  background: #0059b3;
+  color: white;
+  text-align: center;
+  padding: 28px 15px;
+}
+
+#timerFooter h3 {
+  margin: 0 0 10px 0;
+  font-weight: 600;
+}
+
+#timer {
+  font-size: 16px;
+  font-weight: 400;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+/* Animação suave */
+.animate {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+</style>
+
+<script>
+function atualizarTimer() {
+  const inicio = new Date(2023, 6, 8, 0, 0, 0); // 08/07/2023
+  const agora = new Date();
+
+  const diffMs = agora - inicio;
+  const totalSegundos = Math.floor(diffMs / 1000);
+  const totalMinutos = Math.floor(totalSegundos / 60);
+  const totalHoras = Math.floor(totalMinutos / 60);
+  const totalDias = Math.floor(totalHoras / 24);
+
+  const anos = Math.floor(totalDias / 365);
+  const dias = totalDias % 365;
+
+  const horas = agora.getHours().toString().padStart(2, "0");
+  const minutos = agora.getMinutes().toString().padStart(2, "0");
+  const segundos = agora.getSeconds().toString().padStart(2, "0");
+
+  const timer = document.getElementById("timer");
+
+  timer.classList.remove("show");
+  timer.classList.add("animate");
+
+  setTimeout(() => {
+    timer.innerHTML = `
+      ${anos} ano(s), ${dias} dia(s),
+      ${horas}h ${minutos}m ${segundos}s ❤️
+      <br>
+      <small>e contando… ⏰</small>
+    `;
+    timer.classList.remove("animate");
+    timer.classList.add("show");
+  }, 50);
+}
+
+atualizarTimer();
+setInterval(atualizarTimer, 1000);
+</script>
+
+
+<audio id="bgMusic" loop>
+  <source src="Elvis Presley_- Can't Help Falling In Love__(tradução).mp3" type="audio/mpeg">
+</audio>
+
+<div class="music-control">
+  <button id="playBtn">▶️</button>
+  <input type="range" min="0" max="1" step="0.01" value="0.3">
+</div>
+
+<script>
+/* CORAÇÕES */
+const hearts = document.getElementById("hearts");
+function createHeart(){
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerText="❤";
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=(14+Math.random()*18)+"px";
+  h.style.animationDuration=(4+Math.random()*4)+"s";
+  hearts.appendChild(h);
+  setTimeout(()=>h.remove(),9000);
+}
+setInterval(createHeart,180);
+
+/* MÚSICA */
+const music=document.getElementById("bgMusic");
+const btn=document.getElementById("playBtn");
+const volume=document.querySelector(".music-control input");
+
+volume.oninput=()=>music.volume=volume.value;
+
+btn.onclick=()=>{
+  if(music.paused){
+    music.play();
+    btn.textContent="⏸️";
+  }else{
+    music.pause();
+    btn.textContent="▶️";
+  }
+};
+</script>
+
+</body>
+</html>
